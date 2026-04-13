@@ -1,0 +1,27 @@
+# Binary
+drone-api
+
+# Go build cache
+*.test
+*.out
+
+# Dependency vendor directory (if used)
+vendor/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/settings.local.json

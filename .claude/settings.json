@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(**)",
+      "Write(internal/**)",
+      "Write(cmd/**)",
+      "Write(migrations/*.sql)",
+      "Write(Makefile)",
+      "Write(**/*_test.go)",
+      "Bash(make:*)",
+      "Bash(go:build,test,vet,mod,generate)",
+      "Bash(golangci-lint:run)",
+      "Bash(docker compose:up -d db,down,ps,logs)",
+      "Bash(git:status,diff,log,add,commit)"
+    ],
+    "deny": [
+      "Write(.env*)",
+      "Write(*.pem)",
+      "Write(*.key)",
+      "Bash(git:push,reset,rebase)",
+      "Bash(go:run ./cmd/api -- --env=prod*)",
+      "Bash(kubectl:*)",
+      "Bash(docker:rm -f,rmi)"
+    ]
+  },
+  "context": {
+    "auto_include": [
+      "CLAUDE.md",
+      ".claude/skills/*.md",
+      "go.mod",
+      "Makefile"
+    ],
+    "exclude": [
+      "vendor/**",
+      ".git/**",
+      "**/*.log",
+      "tmp/**"
+    ]
+  }
+}
